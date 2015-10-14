@@ -12,7 +12,7 @@ def dump_json(obj, out, pretty):
     return
 
 def main():
-    parser = argparse.ArgumentParser(description="Remove entities from snapshot")
+    parser = argparse.ArgumentParser(description="Apply a patch file to a JSON object")
     parser.add_argument("-o", "--output", metavar="OUT", default="-", help="output filename (default: stdout)")
     parser.add_argument("-i", "--input", metavar="IN", default="-", help="input filename (default: stdin)")
     parser.add_argument("-d", "--delta", metavar="DELTA", nargs="+", help="list of delta file(s) to apply")
@@ -32,10 +32,10 @@ def main():
             patch = json.load(f)
         for k, v in patch.get("append", {}).items():
             genesis[k].extend(v)
-            print("appended {n} items to {k}".format(n=len(v), k=k))
+            sys.stderr.write("appended {n} items to {k}\n".format(n=len(v), k=k))
         for k, v in patch.get("replace", {}).items():
             genesis[k] = v
-            print("replaced item {k}".format(k=k))
+            sys.stderr.write("replaced item {k}\n".format(k=k))
 
     if opts.output == "-":
         dump_json( genesis, sys.stdout, opts.pretty )
